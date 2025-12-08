@@ -52,7 +52,10 @@ export const HistoryView = ({ allData, setTab, t, theme }: any) => {
 
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 100, gap: 16 }} showsVerticalScrollIndicator={false}>
-      <Text style={{ fontSize: 24, fontWeight: 'bold', color: textColor, marginTop: 10, letterSpacing: -0.5 }}>{t.analytics}</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 10 }}>
+        <View style={{ width: 12, height: 12, borderRadius: 10, backgroundColor: '#6366f1', shadowColor: '#6366f1', shadowOpacity: 0.45, shadowRadius: 8 }} />
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: textColor, letterSpacing: -0.5 }}>{t.analytics}</Text>
+      </View>
       
       <NeuCard theme={theme} style={{ flexDirection: 'row', padding: 4 }}>
         {(['hour','day','week','month']).map((s: any) => (
@@ -151,24 +154,25 @@ export const HistoryView = ({ allData, setTab, t, theme }: any) => {
                 <Layers size={14} color="#9ca3af"/>
                 <Text style={{fontSize:12, fontWeight:'bold', color:'#9ca3af', textTransform:'uppercase'}}>{t.activityHeatmap}</Text>
              </View>
-             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>
-                {Array.from({length: timeScale==='hour'?60 : timeScale==='day'?24 : timeScale==='week'?7 : 31}, (_, i) => i + (timeScale==='month'?1:0)).map(k => {
-                   const val = heatmapGrid.map.get(k) || 0;
-                   const intensity = val / heatmapGrid.max;
-                   const bg = val === 0 ? (isDark?'#374151':'#e5e7eb') : intensity < 0.3 ? '#a5b4fc' : intensity < 0.6 ? '#6366f1' : '#4f46e5';
-                   // Neumorphic recessed look for cells
-                   return (
-                      <View key={k} style={{ 
-                          width: (width - 80) / (timeScale === 'hour' ? 10 : 7) - 4, 
-                          height: 24, 
-                          borderRadius: 4, 
-                          backgroundColor: bg,
-                          borderWidth: val === 0 ? 1 : 0,
-                          borderColor: isDark ? '#1a202c' : '#d1d5db'
-                      }} />
-                   );
-                })}
-             </View>
+             <NeuConcaveContainer theme={theme} style={{ padding: 10, borderRadius: 12 }}>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }}>
+                  {Array.from({length: timeScale==='hour'?60 : timeScale==='day'?24 : timeScale==='week'?7 : 31}, (_, i) => i + (timeScale==='month'?1:0)).map(k => {
+                     const val = heatmapGrid.map.get(k) || 0;
+                     const intensity = val / heatmapGrid.max;
+                     const bg = val === 0 ? (isDark?'#161d2a':'#e2e6ef') : intensity < 0.3 ? '#a5b4fc' : intensity < 0.6 ? '#6366f1' : '#4f46e5';
+                     return (
+                        <View key={k} style={{ 
+                            width: (width - 80) / (timeScale === 'hour' ? 10 : 7) - 4, 
+                            height: 24, 
+                            borderRadius: 6, 
+                            backgroundColor: bg,
+                            borderWidth: val === 0 ? 1 : 0,
+                            borderColor: isDark ? '#0f172a' : '#d8dee9'
+                        }} />
+                     );
+                  })}
+               </View>
+             </NeuConcaveContainer>
           </NeuCard>
         </>
       ) : (

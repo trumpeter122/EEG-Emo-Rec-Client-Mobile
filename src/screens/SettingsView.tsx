@@ -121,24 +121,30 @@ export const SettingsView = ({
       </NeuCard>
 
       {/* Data Actions Grid */}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-        <NeuButton theme={theme} onPress={handleViewData} style={{ width: '48%', padding: 16, alignItems: 'center', gap: 8 }}>
-           <Eye size={24} color="#6366f1" />
-           <Text style={{ fontSize: 12, fontWeight: 'bold', color: textColor }}>{t.viewData}</Text>
-        </NeuButton>
-        <NeuButton theme={theme} onPress={handleExport} style={{ width: '48%', padding: 16, alignItems: 'center', gap: 8 }}>
-           <Download size={24} color="#10b981" />
-           <Text style={{ fontSize: 12, fontWeight: 'bold', color: textColor }}>{t.exportCSV}</Text>
-        </NeuButton>
-        <NeuButton theme={theme} onPress={handleImport} style={{ width: '48%', padding: 16, alignItems: 'center', gap: 8 }}>
-           <Upload size={24} color="#3b82f6" />
-           <Text style={{ fontSize: 12, fontWeight: 'bold', color: textColor }}>{t.import}</Text>
-        </NeuButton>
-        <NeuButton theme={theme} onPress={handleClear} style={{ width: '48%', padding: 16, alignItems: 'center', gap: 8 }}>
-           <Trash2 size={24} color="#ef4444" />
-           <Text style={{ fontSize: 12, fontWeight: 'bold', color: '#ef4444' }}>{t.clearAll}</Text>
-        </NeuButton>
-      </View>
+      <NeuCard theme={theme} style={{ padding: 16, gap: 12 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Text style={{ fontSize: 12, fontWeight: '700', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: 0.5 }}>{t.dataMgmt}</Text>
+          <View style={{ width: 8, height: 8, borderRadius: 6, backgroundColor: '#6366f1', shadowColor: '#6366f1', shadowOpacity: 0.4, shadowRadius: 6 }} />
+        </View>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+          <NeuButton theme={theme} onPress={handleViewData} style={{ width: '48%', padding: 16, alignItems: 'center', gap: 8 }}>
+             <Eye size={24} color="#6366f1" />
+             <Text style={{ fontSize: 12, fontWeight: 'bold', color: textColor }}>{t.viewData}</Text>
+          </NeuButton>
+          <NeuButton theme={theme} onPress={handleExport} style={{ width: '48%', padding: 16, alignItems: 'center', gap: 8 }}>
+             <Download size={24} color="#10b981" />
+             <Text style={{ fontSize: 12, fontWeight: 'bold', color: textColor }}>{t.exportCSV}</Text>
+          </NeuButton>
+          <NeuButton theme={theme} onPress={handleImport} style={{ width: '48%', padding: 16, alignItems: 'center', gap: 8 }}>
+             <Upload size={24} color="#3b82f6" />
+             <Text style={{ fontSize: 12, fontWeight: 'bold', color: textColor }}>{t.import}</Text>
+          </NeuButton>
+          <NeuButton theme={theme} onPress={handleClear} style={{ width: '48%', padding: 16, alignItems: 'center', gap: 8 }}>
+             <Trash2 size={24} color="#ef4444" />
+             <Text style={{ fontSize: 12, fontWeight: 'bold', color: '#ef4444' }}>{t.clearAll}</Text>
+          </NeuButton>
+        </View>
+      </NeuCard>
 
       {/* Developer Options */}
       <NeuCard theme={theme} style={{ padding: 16 }}>

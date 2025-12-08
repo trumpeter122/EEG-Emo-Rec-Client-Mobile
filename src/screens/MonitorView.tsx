@@ -93,9 +93,12 @@ export const MonitorView = ({
     <ScrollView contentContainerStyle={{ paddingBottom: 100, gap: 24 }} showsVerticalScrollIndicator={false}>
       {/* Header */}
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
-        <View>
-           <Text style={{ fontSize: 24, fontWeight: '700', color: textColor, letterSpacing: -0.5 }}>NeuroSense</Text>
-           <Text style={{ fontSize: 10, fontWeight: '700', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: 1, marginTop: 2 }}>{t.liveFeed}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+           <View style={{ width: 12, height: 12, borderRadius: 10, backgroundColor: '#22c55e', shadowColor: '#22c55e', shadowOpacity: 0.45, shadowRadius: 8 }} />
+           <View>
+              <Text style={{ fontSize: 24, fontWeight: '700', color: textColor, letterSpacing: -0.5 }}>NeuroSense</Text>
+              <Text style={{ fontSize: 10, fontWeight: '700', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: 1, marginTop: 2 }}>{t.liveFeed}</Text>
+           </View>
         </View>
         <NeuButton onPress={status === 'connected' ? disconnect : handleConnect} theme={theme}
           style={{ flexDirection: 'row', gap: 8, paddingHorizontal: 16, borderRadius: 99 }}>
@@ -119,14 +122,14 @@ export const MonitorView = ({
            </View>
            
            {/* View Toggle (Concave style like Web) */}
-           <View style={{ flexDirection: 'row', backgroundColor: isDark ? '#2d3748' : '#EFEEEE', borderRadius: 8, padding: 4, borderWidth: 1, borderColor: isDark ? '#1a202c' : '#e5e7eb' }}>
-              <TouchableOpacity onPress={()=>setView('map')} style={{ padding: 6, borderRadius: 6, backgroundColor: view==='map'? '#6366f1':'transparent' }}>
+           <NeuConcaveContainer theme={theme} style={{ flexDirection: 'row', padding: 4, borderRadius: 12, backgroundColor: isDark ? '#161d2a' : '#eceff5', borderWidth: 0 }}>
+              <TouchableOpacity onPress={()=>setView('map')} style={{ paddingVertical: 8, paddingHorizontal: 10, borderRadius: 10, backgroundColor: view==='map'? '#6366f1':'transparent' }}>
                  <Grid size={16} color={view==='map'?'white':'#9ca3af'} />
               </TouchableOpacity>
-              <TouchableOpacity onPress={()=>setView('line')} style={{ padding: 6, borderRadius: 6, backgroundColor: view==='line'? '#6366f1':'transparent' }}>
+              <TouchableOpacity onPress={()=>setView('line')} style={{ paddingVertical: 8, paddingHorizontal: 10, borderRadius: 10, backgroundColor: view==='line'? '#6366f1':'transparent' }}>
                  <TrendingUp size={16} color={view==='line'?'white':'#9ca3af'} />
               </TouchableOpacity>
-           </View>
+           </NeuConcaveContainer>
         </View>
 
         {/* State Label */}
@@ -140,19 +143,19 @@ export const MonitorView = ({
         {view === 'map' ? <MapChart /> : <LineChart />}
 
         {/* Slider */}
-        <View style={{ width: '100%', marginTop: 24 }}>
-           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 }}>
+        <NeuConcaveContainer theme={theme} style={{ width: '100%', marginTop: 24, paddingVertical: 12 }}>
+           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4, paddingHorizontal: 4 }}>
              <Text style={{ fontSize: 10, fontWeight: '700', color: '#9ca3af', textTransform: 'uppercase' }}>{t.trailLength}</Text>
              <Text style={{ fontSize: 10, fontWeight: '700', color: '#9ca3af', textTransform: 'uppercase' }}>{limit} {t.pts}</Text>
            </View>
            <Slider 
-             style={{width: '100%', height: 20}}
+             style={{width: '100%', height: 24}}
              minimumValue={1} maximumValue={30} step={1}
              value={limit} onValueChange={setLimit}
-             minimumTrackTintColor="#6366f1" maximumTrackTintColor={isDark ? "#4b5563" : "#d1d5db"}
+             minimumTrackTintColor="#6366f1" maximumTrackTintColor={isDark ? "#2c3445" : "#cfd5e4"}
              thumbTintColor="#6366f1"
            />
-        </View>
+        </NeuConcaveContainer>
       </NeuCard>
       
       {/* Stat Cards */}
@@ -161,14 +164,14 @@ export const MonitorView = ({
            <Text style={{ fontSize: 10, fontWeight: '700', color: '#9ca3af', textTransform: 'uppercase', marginBottom: 8 }}>{t.valence}</Text>
            <Text style={{ fontSize: 32, fontWeight: '700', color: '#a855f7' }}>{currentData?.valence ?? '-'}</Text>
            {/* Progress Bar Simulation */}
-           <View style={{width: '80%', height: 6, backgroundColor: isDark ? '#374151' : '#e5e7eb', borderRadius: 4, marginTop: 12, overflow:'hidden'}}>
+           <View style={{width: '80%', height: 6, backgroundColor: isDark ? '#161d2a' : '#e2e6ef', borderRadius: 4, marginTop: 12, overflow:'hidden'}}>
               <View style={{height:'100%', backgroundColor: '#a855f7', width: `${((currentData?.valence||0)/9)*100}%`}} />
            </View>
         </NeuCard>
         <NeuCard theme={theme} style={{ flex: 1, alignItems: 'center', paddingVertical: 20 }}>
            <Text style={{ fontSize: 10, fontWeight: '700', color: '#9ca3af', textTransform: 'uppercase', marginBottom: 8 }}>{t.arousal}</Text>
            <Text style={{ fontSize: 32, fontWeight: '700', color: '#ec4899' }}>{currentData?.arousal ?? '-'}</Text>
-           <View style={{width: '80%', height: 6, backgroundColor: isDark ? '#374151' : '#e5e7eb', borderRadius: 4, marginTop: 12, overflow:'hidden'}}>
+           <View style={{width: '80%', height: 6, backgroundColor: isDark ? '#161d2a' : '#e2e6ef', borderRadius: 4, marginTop: 12, overflow:'hidden'}}>
               <View style={{height:'100%', backgroundColor: '#ec4899', width: `${((currentData?.arousal||0)/9)*100}%`}} />
            </View>
         </NeuCard>

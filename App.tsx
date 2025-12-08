@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { SafeAreaView, StatusBar, View, useColorScheme, Platform, Text, Animated } from 'react-native';
+import { SafeAreaView, StatusBar, View, useColorScheme, Platform, Text } from 'react-native';
 import { Activity, Calendar, Settings, AlertCircle, CheckCircle, X } from 'lucide-react-native';
 import { MonitorView } from './src/screens/MonitorView';
 import { HistoryView } from './src/screens/HistoryView';
@@ -79,27 +79,35 @@ export default function App() {
     setTaggingOpen(false);
   };
 
-  const backgroundColor = theme === 'dark' ? '#2d3748' : '#EFEEEE';
-  const navColor = theme === 'dark' ? '#1a202c' : '#ffffff';
+  const backgroundColor = theme === 'dark' ? '#0f172a' : '#e9edf6';
+  const navColor = theme === 'dark' ? '#111827' : '#f5f7fb';
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor }}>
       <StatusBar barStyle={theme === 'dark' ? 'light-content' : 'dark-content'} />
+
+      {/* Ambient background glows */}
+      <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
+        <View style={{ position: 'absolute', top: -140, right: -60, width: 260, height: 260, borderRadius: 200, backgroundColor: theme === 'dark' ? 'rgba(99,102,241,0.25)' : 'rgba(99,102,241,0.16)' }} />
+        <View style={{ position: 'absolute', bottom: -160, left: -90, width: 300, height: 300, borderRadius: 220, backgroundColor: theme === 'dark' ? 'rgba(59,130,246,0.25)' : 'rgba(59,130,246,0.12)' }} />
+        <View style={{ position: 'absolute', bottom: 80, right: -40, width: 180, height: 180, borderRadius: 160, backgroundColor: theme === 'dark' ? 'rgba(236,72,153,0.18)' : 'rgba(236,72,153,0.12)' }} />
+      </View>
       
       {/* Toast Container */}
       <View style={{ position: 'absolute', top: Platform.OS==='ios'?50:40, left: 20, right: 20, zIndex: 100, gap: 8, alignItems: 'center' }}>
         {toasts.map(toast => (
-           <View key={toast.id} style={{ flexDirection: 'row', alignItems: 'center', padding: 12, borderRadius: 20, backgroundColor: theme==='dark'?'#2d3748':'#fff', shadowColor: '#000', shadowOffset: {width:0,height:4}, shadowOpacity: 0.1, shadowRadius: 4, elevation: 5, width: '100%', maxWidth: 400 }}>
-              {toast.type === 'success' && <CheckCircle size={20} color="#22c55e" />}
-              {toast.type === 'error' && <AlertCircle size={20} color="#ef4444" />}
-              {toast.type === 'info' && <AlertCircle size={20} color="#3b82f6" />}
-              <Text style={{ marginLeft: 10, color: theme==='dark'?'#e2e8f0':'#374151', fontWeight: 'bold', fontSize: 12, flex: 1 }}>{toast.text}</Text>
+           <View key={toast.id} style={{ flexDirection: 'row', alignItems: 'center', padding: 12, borderRadius: 22, backgroundColor: theme==='dark'?'rgba(17,24,39,0.94)':'rgba(255,255,255,0.96)', borderWidth: 1, borderColor: theme==='dark'?'rgba(255,255,255,0.05)':'rgba(255,255,255,0.85)', shadowColor: '#0f172a', shadowOffset: {width:0,height:8}, shadowOpacity: 0.2, shadowRadius: 12, elevation: 10, width: '100%', maxWidth: 420 }}>
+              <View style={{ width: 6, alignSelf: 'stretch', borderRadius: 6, marginRight: 10, backgroundColor: toast.type === 'success' ? '#22c55e' : toast.type === 'error' ? '#ef4444' : '#3b82f6' }} />
+              {toast.type === 'success' && <CheckCircle size={18} color="#22c55e" />}
+              {toast.type === 'error' && <AlertCircle size={18} color="#ef4444" />}
+              {toast.type === 'info' && <AlertCircle size={18} color="#3b82f6" />}
+              <Text style={{ marginLeft: 10, color: theme==='dark'?'#e2e8f0':'#1f2937', fontWeight: 'bold', fontSize: 12, flex: 1 }}>{toast.text}</Text>
               <Text onPress={()=>setToasts(p=>p.filter(x=>x.id!==toast.id))} style={{padding:4}}><X size={14} color="#9ca3af"/></Text>
            </View>
         ))}
       </View>
 
-      <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: Platform.OS === 'android' ? 40 : 10 }}>
+      <View style={{ flex: 1, paddingHorizontal: 22, paddingTop: Platform.OS === 'android' ? 36 : 14 }}>
         {tab === 'monitor' && (
            <MonitorView 
              status={status} currentData={currentData} history={history} limit={limit} setLimit={setLimit}
@@ -124,17 +132,17 @@ export default function App() {
       </View>
 
       {/* Bottom Navigation Bar */}
-      <View style={{ position: 'absolute', bottom: 30, left: 20, right: 20, height: 70, borderRadius: 24, backgroundColor: navColor, flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', shadowColor: "#000", shadowOffset: {width:0, height:8}, shadowOpacity: 0.1, shadowRadius: 12, elevation: 10, borderWidth: 1, borderColor: theme==='dark'?'#2d3748':'rgba(255,255,255,0.5)' }}>
-         <NeuButton theme={theme} active={tab==='monitor'} onPress={()=>setTab('monitor')} style={{borderRadius: 50, width: 50, height: 50}}>
+      <NeuCard theme={theme} style={{ position: 'absolute', bottom: 26, left: 20, right: 20, paddingVertical: 12, paddingHorizontal: 12, borderRadius: 26, backgroundColor: navColor, flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', borderWidth: 1, borderColor: theme==='dark'?'rgba(255,255,255,0.05)':'rgba(255,255,255,0.85)' }}>
+         <NeuButton theme={theme} active={tab==='monitor'} onPress={()=>setTab('monitor')} style={{borderRadius: 50, width: 54, height: 54}}>
            <Activity size={24} color={tab==='monitor' ? '#6366f1' : '#9ca3af'} />
          </NeuButton>
-         <NeuButton theme={theme} active={tab==='history'} onPress={()=>setTab('history')} style={{borderRadius: 50, width: 50, height: 50}}>
+         <NeuButton theme={theme} active={tab==='history'} onPress={()=>setTab('history')} style={{borderRadius: 50, width: 54, height: 54}}>
            <Calendar size={24} color={tab==='history' ? '#6366f1' : '#9ca3af'} />
          </NeuButton>
-         <NeuButton theme={theme} active={tab==='settings'} onPress={()=>setTab('settings')} style={{borderRadius: 50, width: 50, height: 50}}>
+         <NeuButton theme={theme} active={tab==='settings'} onPress={()=>setTab('settings')} style={{borderRadius: 50, width: 54, height: 54}}>
            <Settings size={24} color={tab==='settings' ? '#6366f1' : '#9ca3af'} />
          </NeuButton>
-      </View>
+      </NeuCard>
 
       {/* Simple Modal Overlays */}
       {taggingOpen && (
