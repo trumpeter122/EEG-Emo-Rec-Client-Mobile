@@ -4,6 +4,7 @@ import { Activity, Calendar, Settings, AlertCircle, CheckCircle, X } from 'lucid
 import { MonitorView } from './src/screens/MonitorView';
 import { HistoryView } from './src/screens/HistoryView';
 import { SettingsView } from './src/screens/SettingsView';
+import { LoginView } from './src/screens/LoginView';
 import { StorageService, EmotionData } from './src/services/StorageService';
 import { mockDevice } from './src/services/MockDevice';
 import { translations, Language } from './src/constants/translations';
@@ -37,6 +38,7 @@ export default function App() {
   const [taggingOpen, setTaggingOpen] = useState(false);
   const [currentTag, setCurrentTag] = useState<string|null>(null);
   const [toasts, setToasts] = useState<{id: number, type: 'success'|'error'|'info', text: string}[]>([]);
+  const [loggedIn, setLoggedIn] = useState(false);
 
   const addToast = useCallback((type: 'success'|'error'|'info', text: string) => {
     const id = Date.now();
@@ -74,6 +76,20 @@ export default function App() {
     setCurrentData(null);
   };
 
+  const handleLogin = (username: string, password: string) => {
+    if (username === 'user' && password === '123') {
+      setLoggedIn(true);
+      addToast('success', t.loginTitle);
+    } else {
+      addToast('error', t.invalidCreds);
+    }
+  };
+
+  const handleLogout = () => {
+    disconnect();
+    setLoggedIn(false);
+  };
+
   const handleTagSelect = (tag: string) => {
     setCurrentTag(tag || null);
     setTaggingOpen(false);
@@ -107,66 +123,74 @@ export default function App() {
         ))}
       </View>
 
-      <View style={{ flex: 1, paddingHorizontal: 22, paddingTop: Platform.OS === 'android' ? 36 : 14 }}>
-        {tab === 'monitor' && (
-           <MonitorView 
-             status={status} currentData={currentData} history={history} limit={limit} setLimit={setLimit}
-             handleConnect={handleConnect} disconnect={disconnect} view={view} setView={setView}
-             theme={theme} t={t} 
-             onOpenBreathing={() => setBreathingOpen(true)} 
-             onTag={() => setTaggingOpen(true)}
-             currentTag={currentTag}
-           />
-        )}
-        {tab === 'history' && <HistoryView allData={allData} setTab={setTab} t={t} theme={theme} />}
-        {tab === 'settings' && (
-           <SettingsView 
-             theme={theme} setTheme={setTheme} lang={lang} setLang={setLang}
-             isDevOpen={isDevOpen} setIsDevOpen={setIsDevOpen}
-             useMock={useMock} setUseMock={setUseMock}
-             devConfig={devConfig} setDevConfig={setDevConfig}
-             mockSettings={mockSettings} setMockSettings={setMockSettings}
-             t={t} showToast={addToast}
-           />
-        )}
-      </View>
-
-      {/* Bottom Navigation Bar */}
-      <NeuCard theme={theme} style={{ position: 'absolute', bottom: 26, left: 20, right: 20, paddingVertical: 12, paddingHorizontal: 12, borderRadius: 26, backgroundColor: navColor, flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', borderWidth: 1, borderColor: theme==='dark'?'rgba(255,255,255,0.05)':'rgba(255,255,255,0.85)' }}>
-         <NeuButton theme={theme} active={tab==='monitor'} onPress={()=>setTab('monitor')} style={{borderRadius: 50, width: 54, height: 54}}>
-           <Activity size={24} color={tab==='monitor' ? '#6366f1' : '#9ca3af'} />
-         </NeuButton>
-         <NeuButton theme={theme} active={tab==='history'} onPress={()=>setTab('history')} style={{borderRadius: 50, width: 54, height: 54}}>
-           <Calendar size={24} color={tab==='history' ? '#6366f1' : '#9ca3af'} />
-         </NeuButton>
-         <NeuButton theme={theme} active={tab==='settings'} onPress={()=>setTab('settings')} style={{borderRadius: 50, width: 54, height: 54}}>
-           <Settings size={24} color={tab==='settings' ? '#6366f1' : '#9ca3af'} />
-         </NeuButton>
-      </NeuCard>
-
-      {/* Simple Modal Overlays */}
-      {taggingOpen && (
-        <View style={{position:'absolute', top:0,bottom:0,left:0,right:0, backgroundColor:'rgba(0,0,0,0.5)', justifyContent:'center', alignItems:'center', zIndex:200}}>
-           <NeuCard theme={theme} style={{ width: 300, padding: 20 }}>
-              <Text style={{fontWeight:'bold', color: theme==='dark'?'#fff':'#333', marginBottom:16}}>{t.selectTag}</Text>
-              <View style={{flexDirection:'row', flexWrap:'wrap', gap: 10}}>
-                {Object.entries(t.tags).map(([k, label]) => (
-                   <NeuButton key={k} theme={theme} active={currentTag===k} onPress={()=>handleTagSelect(k)} style={{width:'47%'}}>
-                      <Text style={{fontSize:12, fontWeight:'bold', color: currentTag===k ? '#6366f1' : (theme==='dark'?'#fff':'#333')}}>{label as string}</Text>
-                   </NeuButton>
-                ))}
-                <NeuButton theme={theme} onPress={()=>handleTagSelect('')} style={{width:'100%', marginTop: 10}}><Text style={{fontSize:12, color:'#ef4444'}}>{t.clearAll}</Text></NeuButton>
-              </View>
-           </NeuCard>
+      {!loggedIn ? (
+        <View style={{ flex: 1, paddingHorizontal: 22, paddingTop: Platform.OS === 'android' ? 36 : 14 }}>
+          <LoginView theme={theme} t={t} onLogin={handleLogin} />
         </View>
-      )}
-      {breathingOpen && (
-        <View style={{position:'absolute', top:0,bottom:0,left:0,right:0, backgroundColor:'rgba(0,0,0,0.9)', justifyContent:'center', alignItems:'center', zIndex:200}}>
-           <View style={{width:200, height:200, borderRadius:100, backgroundColor:'#6366f1', alignItems:'center', justifyContent:'center', shadowColor:'#6366f1', shadowOpacity:0.5, shadowRadius:20}}>
-              <Text style={{color:'#fff', fontWeight:'bold', fontSize:24}}>{t.inhale}</Text>
-           </View>
-           <Text onPress={()=>setBreathingOpen(false)} style={{marginTop:40, color:'#fff', fontSize:16}}>{t.clearAll}</Text>
-        </View>
+      ) : (
+        <>
+          <View style={{ flex: 1, paddingHorizontal: 22, paddingTop: Platform.OS === 'android' ? 36 : 14 }}>
+            {tab === 'monitor' && (
+               <MonitorView 
+                 status={status} currentData={currentData} history={history} limit={limit} setLimit={setLimit}
+                 handleConnect={handleConnect} disconnect={disconnect} view={view} setView={setView}
+                 theme={theme} t={t} 
+                 onOpenBreathing={() => setBreathingOpen(true)} 
+                 onTag={() => setTaggingOpen(true)}
+                 currentTag={currentTag}
+               />
+            )}
+            {tab === 'history' && <HistoryView allData={allData} setTab={setTab} t={t} theme={theme} />}
+            {tab === 'settings' && (
+               <SettingsView 
+                 theme={theme} setTheme={setTheme} lang={lang} setLang={setLang}
+                 isDevOpen={isDevOpen} setIsDevOpen={setIsDevOpen}
+                 useMock={useMock} setUseMock={setUseMock}
+                 devConfig={devConfig} setDevConfig={setDevConfig}
+                 mockSettings={mockSettings} setMockSettings={setMockSettings}
+                 t={t} showToast={addToast} onLogout={handleLogout}
+               />
+            )}
+          </View>
+
+          {/* Bottom Navigation Bar */}
+          <NeuCard theme={theme} style={{ position: 'absolute', bottom: 26, left: 20, right: 20, paddingVertical: 12, paddingHorizontal: 12, borderRadius: 26, backgroundColor: navColor, flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', borderWidth: 1, borderColor: theme==='dark'?'rgba(255,255,255,0.05)':'rgba(255,255,255,0.85)' }}>
+             <NeuButton theme={theme} active={tab==='monitor'} onPress={()=>setTab('monitor')} style={{borderRadius: 50, width: 54, height: 54}}>
+               <Activity size={24} color={tab==='monitor' ? '#6366f1' : '#9ca3af'} />
+             </NeuButton>
+             <NeuButton theme={theme} active={tab==='history'} onPress={()=>setTab('history')} style={{borderRadius: 50, width: 54, height: 54}}>
+               <Calendar size={24} color={tab==='history' ? '#6366f1' : '#9ca3af'} />
+             </NeuButton>
+             <NeuButton theme={theme} active={tab==='settings'} onPress={()=>setTab('settings')} style={{borderRadius: 50, width: 54, height: 54}}>
+               <Settings size={24} color={tab==='settings' ? '#6366f1' : '#9ca3af'} />
+             </NeuButton>
+          </NeuCard>
+
+          {/* Simple Modal Overlays */}
+          {taggingOpen && (
+            <View style={{position:'absolute', top:0,bottom:0,left:0,right:0, backgroundColor:'rgba(0,0,0,0.5)', justifyContent:'center', alignItems:'center', zIndex:200}}>
+               <NeuCard theme={theme} style={{ width: 300, padding: 20 }}>
+                  <Text style={{fontWeight:'bold', color: theme==='dark'?'#fff':'#333', marginBottom:16}}>{t.selectTag}</Text>
+                  <View style={{flexDirection:'row', flexWrap:'wrap', gap: 10}}>
+                    {Object.entries(t.tags).map(([k, label]) => (
+                       <NeuButton key={k} theme={theme} active={currentTag===k} onPress={()=>handleTagSelect(k)} style={{width:'47%'}}>
+                          <Text style={{fontSize:12, fontWeight:'bold', color: currentTag===k ? '#6366f1' : (theme==='dark'?'#fff':'#333')}}>{label as string}</Text>
+                       </NeuButton>
+                    ))}
+                    <NeuButton theme={theme} onPress={()=>handleTagSelect('')} style={{width:'100%', marginTop: 10}}><Text style={{fontSize:12, color:'#ef4444'}}>{t.clearAll}</Text></NeuButton>
+                  </View>
+               </NeuCard>
+            </View>
+          )}
+          {breathingOpen && (
+            <View style={{position:'absolute', top:0,bottom:0,left:0,right:0, backgroundColor:'rgba(0,0,0,0.9)', justifyContent:'center', alignItems:'center', zIndex:200}}>
+               <View style={{width:200, height:200, borderRadius:100, backgroundColor:'#6366f1', alignItems:'center', justifyContent:'center', shadowColor:'#6366f1', shadowOpacity:0.5, shadowRadius:20}}>
+                  <Text style={{color:'#fff', fontWeight:'bold', fontSize:24}}>{t.inhale}</Text>
+               </View>
+               <Text onPress={()=>setBreathingOpen(false)} style={{marginTop:40, color:'#fff', fontSize:16}}>{t.clearAll}</Text>
+            </View>
+          )}
+        </>
       )}
 
     </SafeAreaView>

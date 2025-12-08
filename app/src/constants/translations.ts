@@ -77,7 +77,15 @@ export const translations = {
       gaming: "Gaming",
       exercise: "Exercise"
     } as Record<string, string>,
-    currentTag: "Current Tag"
+    currentTag: "Current Tag",
+    loginTitle: "Welcome back",
+    loginSubtitle: "Sign in to continue",
+    username: "Username",
+    password: "Password",
+    signIn: "Sign In",
+    invalidCreds: "Invalid username or password",
+    credentialsHint: "Use user / 123",
+    signOut: "Sign out"
   },
   zh: {
     monitor: "监控",
@@ -155,6 +163,14 @@ export const translations = {
       gaming: "游戏",
       exercise: "运动"
     } as Record<string, string>,
-    currentTag: "当前标签"
+    currentTag: "当前标签",
+    loginTitle: "欢迎回来",
+    loginSubtitle: "登录以继续",
+    username: "用户名",
+    password: "密码",
+    signIn: "登录",
+    invalidCreds: "用户名或密码错误",
+    credentialsHint: "使用 user / 123",
+    signOut: "退出登录"
   }
 };

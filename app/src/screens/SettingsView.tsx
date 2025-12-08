@@ -5,10 +5,10 @@ import * as Sharing from 'expo-sharing';
 import * as DocumentPicker from 'expo-document-picker';
 import { NeuCard, NeuButton, NeuInput, NeuToggle } from '../components/NeuComponents';
 import { StorageService } from '../services/StorageService';
-import { Moon, Globe, Download, Upload, Trash2, Eye, Code, ChevronDown, ChevronUp, Database, X } from 'lucide-react-native';
+import { Moon, Globe, Download, Upload, Trash2, Eye, Code, ChevronDown, ChevronUp, Database, X, LogOut } from 'lucide-react-native';
 
 export const SettingsView = ({ 
-  theme, setTheme, lang, setLang, isDevOpen, setIsDevOpen, useMock, setUseMock, devConfig, setDevConfig, mockSettings, setMockSettings, t, showToast
+  theme, setTheme, lang, setLang, isDevOpen, setIsDevOpen, useMock, setUseMock, devConfig, setDevConfig, mockSettings, setMockSettings, t, showToast, onLogout
 }: any) => {
   const isDark = theme === 'dark';
   const textColor = isDark ? '#e2e8f0' : '#374151';
@@ -145,6 +145,16 @@ export const SettingsView = ({
           </NeuButton>
         </View>
       </NeuCard>
+
+      {onLogout && (
+        <NeuCard theme={theme} style={{ padding: 16, gap: 12 }}>
+          <Text style={{ fontSize: 12, fontWeight: '700', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: 0.5 }}>{t.signOut}</Text>
+          <NeuButton theme={theme} onPress={onLogout} style={{ padding: 14, flexDirection: 'row', gap: 10, alignItems: 'center', borderRadius: 14 }}>
+            <LogOut size={18} color="#ef4444" />
+            <Text style={{ fontSize: 14, fontWeight: '700', color: textColor }}>{t.signOut}</Text>
+          </NeuButton>
+        </NeuCard>
+      )}
 
       {/* Developer Options */}
       <NeuCard theme={theme} style={{ padding: 16 }}>
